@@ -6,9 +6,9 @@
   padding-inline: var(--gutter);
 }
 #skills {
-  grid-template-columns: 36% 59%;
+  grid-template-columns: 26% 69%;
   justify-content: space-between;
-  align-items: end;
+  align-items: stretch;
   padding-top: clamp(92px, 8vw, 175px);
   padding-bottom: calc(var(--line) + var(--turn));
 }
@@ -18,31 +18,69 @@
   inset: 0 var(--gutter) auto;
   border-top: 1px solid #1f101339;
 }
-#skills h2 {font-size:clamp(74px, 10vw, 210px); margin-bottom: .25em}
-.skill-list {padding-bottom: 2vw}
-.skill-list div {border-top: 1px solid #1f101339; padding: 1.12vw 0}
-.skill-list dt {font: 770 clamp(21px, 2.05vw, 44px)/1.15 var(--display); letter-spacing: -.04em}
-.skill-list dd {margin-top: .32em; font-size: clamp(15px, 1.24vw, 26px); color: #504042}
-.tool-stage {position: relative}
-.tool-stage > svg {width: 100%; overflow: hidden; display: block}
-.tool {font: 790 38px var(--display); letter-spacing: -1.5px}
-.tool-ink {--face: #19171b; --edge: var(--ink); color: var(--cream)}
+#skills h2 {font-size:clamp(64px, 7.9vw, 180px); margin-bottom: .35em}
+.skills-index {padding-bottom: 3vw}
+.skill-filters {display: grid; font-size: clamp(17px, 1.55vw, 30px)}
+.skill-filters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding-block: .65em;
+  border-top: 1px solid #1f101339;
+  font: 730 1em var(--display);
+  letter-spacing: -.035em;
+}
+.skill-filters span {font: 650 .7em 'DM Sans Variable',sans-serif; font-variant-numeric: tabular-nums}
+.skill-filters button[aria-pressed=true], .skill-filters button:hover, .skill-controls button:hover {color: var(--red)}
+.skill-filters button[aria-pressed=true]::before {content:''; width: .46em; height: .46em; border-radius: 50%; background: currentColor}
+.skill-filters button[aria-pressed=true] span {margin-left: auto}
+.skills-area {display: flex; flex-direction: column; min-width: 0}
+.skill-controls, .skill-controls button, .skill-controls p, .skill-list dt, .tool {
+  display: flex;
+  align-items: center;
+  gap: .48em;
+}
+.skill-controls {font-size: clamp(15px, 1.1vw, 22px); gap: 1.45em; margin-bottom: 12px}
+.skill-controls button {min-height: 44px; font-weight: 740}
+.skill-controls p {margin-right: auto}
+.skill-controls svg, .skill-list svg, .tool svg {width: 1.12em; height: 1.12em; flex-shrink: 0}
+.skill-list {display: grid; grid-template-columns: repeat(3,1fr); gap: 1em; padding-bottom: 3em; flex: 1; align-content: start}
+.skill-list div {border-top: 1px solid #1f101339; padding-top: 12px}
+.skill-list dt {font: 770 clamp(16px, 1.35vw, 30px)/1.15 var(--display); letter-spacing: -.04em}
+.skill-list svg {color: var(--red)}
+.skill-list dd {margin-top: .4em; font-size: clamp(14px, 1.05vw, 22px); color: #504042}
+.skip-tools:not(:focus) {position:absolute; clip-path: inset(100%)}
+.skip-tools:focus {align-self: center; margin: 10px}
+.tool-stage {position: relative; min-height: 320px; overflow: clip; flex-grow: 1; isolation: isolate}
+.tool-stage:has(.tool:nth-child(30)) {min-height: max(380px,36vw)}
+.tool {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-200%);
+  font: 760 clamp(15px, 1.45vw, 32px)/1 var(--display);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  padding: .6em .85em;
+  min-height: 40px;
+  border-radius: 5em;
+  border: 2px solid var(--edge);
+  background: var(--face);
+  box-shadow: inset 0 -.13em var(--edge);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.tool-ink {--face: #211f23; --edge: var(--ink); color: var(--cream)}
 .tool-paper {--face: #fffaf1; --edge: var(--ink); color: var(--ink)}
 .tool-red {--face: var(--red); --edge: #850222; color: var(--cream)}
-.replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  min-height: 44px;
-  font-weight: 720;
-}
-.replay:hover {color: var(--red)}
-@media (prefers-reduced-motion:reduce), (scripting:none) {
-  .replay {display: none}
-}
+.tool:focus-visible {outline: 3px dashed currentColor; outline-offset: -6px; z-index: 1}
+.tool[data-held] {cursor: grabbing; z-index: 2; box-shadow: 0 8px 15px #34051438; filter: brightness(1.15)}
+@media(hover:hover){.tool:hover{filter: brightness(1.15); border-color: var(--accent)}}
+@media(scripting:none){.skill-controls, .skill-filters{display:none}}
 
 /* The landing rail curls into the footer and stops beside the email address. */
 #skills::after {
@@ -109,8 +147,6 @@
 .contact-form small {color: #c4bdb4; font-size: .8em}
 .contact-form a {text-decoration: underline; text-underline-offset: 3px}
 .contact-form p:not(:empty) {margin-top: 1em}
-.contact-invite {align-self: center}
-.contact-invite p {max-width: 27em; font-size: 1.3em; margin-bottom: 1.25em}
 .end {grid-column: 1/-1; border-top: 1px solid #fff2df42; padding-top: 24px}
 .end .signature {width: clamp(56px, 5vw, 98px)}
 
@@ -120,10 +156,12 @@
 }
 @media(max-width: 850px) {
   #skills, #contact {grid-template-columns: 1fr}
-  .skill-list {display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; padding: 0}
-  .skill-list div {padding: 16px 0}
-  .tool-stage {width: min(100%, 580px); justify-self: center; margin-top: 12px}
-  .replay {bottom: auto; top: 0; z-index: 1; padding-inline: 10px; background: var(--cream); border-radius: 22px}
+  .skill-filters {display:flex; flex-wrap:wrap; gap:7px; font-size:14px}
+  .skill-filters button {min-height:40px; border:1px solid #1f101355; border-radius:50px; padding: 8px 12px; gap:6px}
+  .skill-filters button[aria-pressed=true] {color: var(--cream); background: var(--red)}
+  .skill-filters button[aria-pressed=true]::before {display:none}
+  .skill-filters span {font-size:12px}
+  .skill-list {grid-template-columns: 1fr 1fr; gap: 18px 4vw}
   #contact {--top: 90px}
   #contact h2 {font-size: 11vw}
   .email {font-size: min(4.85vw, 32px)}
@@ -131,12 +169,12 @@
   .contact-form fieldset {gap: 1.2em}
 }
 @media(max-width: 550px) {
-  .skill-list {display: block}
-  .skill-list div {padding: 12px 0}
-  .skill-list dt {font-size: 22px}
-  .skill-list dd {margin-top: 3px}
-  .tool-stage {margin-top: 46px}
-  .replay {top: -36px; font-size: 14px}
+  .skill-controls {gap: 12px; font-size: 14px}
+  .skill-controls p {max-width: 10em; text-wrap: balance}
+  .skill-controls p svg {display: none}
+  .tool {font-size: 14px; padding-inline: .7em; min-height: 38px}
+  .skill-list dt {font-size: 15px}
+  .skill-list dd {font-size: 13px}
   .direct-links, .profiles {margin-left: calc(-1 * (var(--turn) + var(--line)))}
   .direct-links {column-gap: 15px; font-size: clamp(14px, 4vw, 16px); margin-top: .25em}
   .profiles {display: grid; grid-template-columns: 1fr 1fr; margin-top: 1em}

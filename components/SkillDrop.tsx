@@ -1,106 +1,120 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Atom, Binary, Braces, ChartColumn, Coffee, Database, GitBranch, Network, RotateCcw, Sheet, Table2, Terminal } from 'lucide-react'
+import {
+  Atom, Binary, Bot, Braces, BrainCircuit, ChartColumn, ChartNoAxesColumn, Cloud,
+  CodeXml, Coffee, Cpu, Database, Diamond, FileCode, GitBranch, GitFork, Hand, Laptop,
+  Layers, List, Monitor, Network, Package, Paintbrush, Palette, Play, RotateCcw, Route,
+  Server, Sheet, Sparkles, SquareTerminal, Stars, Table2, Terminal, Wind, Zap, type LucideIcon,
+} from 'lucide-react'
 
-// All positions and physics use the same SVG coordinates at every screen size.
-const tools = [
-  {name:'Python', icon:Terminal, width:220, x:392, angle:0.13, rest:[442,471,0], tone:'red'},
-  {name:'SQL', icon:Database, width:164, x:356, angle:0.06, rest:[634,471,0], tone:'ink'},
-  {name:'React', icon:Atom, width:200, x:302, angle:-0.23, rest:[240,454,-17], tone:'paper'},
-  {name:'Git', icon:GitBranch, width:144, x:139, angle:0.16, rest:[71,471,0], tone:'ink'},
-  {name:'Power BI', icon:ChartColumn, width:254, x:448, angle:0.11, rest:[548,393,0], tone:'paper'},
-  {name:'Java', icon:Coffee, width:174, x:97, angle:-0.06, rest:[87,393,1], tone:'red'},
-  {name:'TypeScript', icon:Braces, width:282, x:223, angle:-0.09, rest:[284,354,13], tone:'ink'},
-  {name:'Excel', icon:Sheet, width:185, x:356, angle:-0.07, rest:[409,301,12], tone:'red'},
-  {name:'NumPy', icon:Binary, width:220, x:583, angle:0.18, rest:[610,315,-1], tone:'ink'},
-  {name:'MySQL', icon:Table2, width:220, x:545, angle:-0.22, rest:[580,235,0], tone:'paper'},
-  {name:'GitHub', icon:GitBranch, width:217, x:321, angle:0.18, rest:[309,225,-34], tone:'red'},
-  {name:'TensorFlow', icon:Network, width:295, x:336, angle:-0.18, rest:[130,251,-34], tone:'ink'},
-]
+type Skill = [name:string, category:string, icon:LucideIcon]
+const groups: Record<string,Skill[]> = {
+  Languages: [
+    ['Python','Programming language',Terminal], ['Java','Programming language',Coffee],
+    ['JavaScript','Programming language',FileCode], ['TypeScript','Programming language',Braces],
+    ['Dart','Programming language',Diamond],
+  ],
+  Frontend: [
+    ['HTML5','Markup',CodeXml], ['CSS3','Styling',Paintbrush], ['React.js','Frontend framework',Atom],
+    ['Vite','Build tool',Zap], ['Tailwind CSS','CSS framework',Wind],
+  ],
+  'Backend & cloud': [
+    ['Node.js','Backend runtime',Server], ['Express.js','Backend framework',Route],
+    ['PostgreSQL','Database',Database], ['Supabase','Backend as a service',Layers],
+    ['MySQL','Database',Table2], ['Google Cloud','Cloud computing',Cloud],
+  ],
+  'Data analysis': [
+    ['SQL','Database language',Database], ['Google Sheets','Data management',Sheet],
+    ['Microsoft Excel','Data analytics',ChartColumn], ['Power BI','Data visualization',ChartNoAxesColumn],
+  ],
+  'AI & ML': [
+    ['Ollama','Local AI runtime',Cpu], ['OpenRouter','AI model API platform',Network],
+    ['OpenClaw','AI agent platform',Bot], ['ChatGPT','Generative AI',Sparkles],
+    ['Google Gemini','Generative AI',Stars], ['TensorFlow','Machine learning',BrainCircuit],
+    ['NumPy','Numerical computing',Binary],
+  ],
+  'Tools & design': [
+    ['Git','Version control',GitBranch], ['GitHub','Code hosting',GitFork],
+    ['VS Code','Code editor',SquareTerminal], ['npm','Package manager',Package],
+    ['Ubuntu','Operating system',Laptop], ['Windows','Operating system',Monitor],
+    ['Canva','Graphic design',Palette],
+  ],
+}
+const filters: Record<string,Skill[]> = {'All tools': Object.values(groups).flat(), ...groups}
 
-const height = 80
-const floor = 510
-const step = 1000/60
-const atRest = ([x,y,angle]:number[])=>`translate(${x} ${y}) rotate(${angle})`
-
-async function drop(nodes: SVGGElement[], signal: AbortSignal) {
-  const {Engine, Bodies, Composite} = await import('matter-js')
-  if (signal.aborted) return
-  const engine = Engine.create({enableSleeping:true})
-  engine.gravity.y = 4.4
-  const wall = {isStatic:true}
-  Composite.add(engine.world, [
-    Bodies.rectangle(360, floor+50, 920, 100, wall),
-    Bodies.rectangle(-50, 0, 100, 1300, wall),
-    Bodies.rectangle(770, 0, 100, 1300, wall)
-  ])
-  const labels = tools.map(({x, width, angle})=>Bodies.rectangle(x,-90,width,height,{
-    angle, chamfer:{radius:36}, restitution:.35, friction:.65, frictionAir:.007
-  }))
-  let frame = 0
-  const start = performance.now() + 200
-  const tick = (now:number)=>{
-    if(signal.aborted) return
-    // Fixed steps keep collisions consistent on high-refresh and slow displays.
-    while(frame*step < now-start && frame < 210){
-      if(frame%8===0 && labels[frame/8]) Composite.add(engine.world,labels[frame/8])
-      Engine.update(engine, step)
-      frame++
+function Playground({skills,replay,onUnavailable}:{skills:Skill[],replay:number,onUnavailable:(list:boolean)=>void}){
+  const stage = useRef<HTMLDivElement>(null)
+  useEffect(()=>{
+    const element = stage.current!
+    let disposed = false
+    let cleanup: (()=>void) | undefined
+    const observer = new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting) return
+      observer.disconnect()
+      import('./skillPhysics').then(({startPlayground})=>{
+        if(!disposed) cleanup = startPlayground(element)
+      }).catch(()=>{if(!disposed) onUnavailable(true)})
+    },{threshold:.1})
+    observer.observe(element)
+    return ()=>{
+      disposed=true
+      observer.disconnect()
+      cleanup?.()
     }
-    labels.forEach(({position,angle},i)=>{
-      nodes[i].setAttribute('transform',`translate(${position.x} ${position.y}) rotate(${angle*180/Math.PI})`)
-    })
-    if(frame < 210 && !labels.every(body=>body.isSleeping)) requestAnimationFrame(tick)
-  }
-  requestAnimationFrame(tick)
+  },[skills,replay,onUnavailable])
+
+  return <div className="tool-stage" ref={stage} role="group" aria-label="Interactive tools" aria-describedby="tool-hint">
+    {skills.map(([name,category,Icon],i)=>
+      <button type="button" className={'tool tool-'+['red','ink','paper','ink','red','paper','ink'][i%7]}
+        key={name} title={category} aria-label={`Toss ${name}, ${category}`}>
+        <Icon aria-hidden="true"/>{name}
+      </button>
+    )}
+  </div>
 }
 
 export function SkillDrop(){
-  const stage = useRef<SVGSVGElement>(null)
+  const [filter,setFilter] = useState('All tools')
+  const [list,setList] = useState(true)
   const [replay,setReplay] = useState(0)
+  const skills = filters[filter]
   useEffect(()=>{
-    const svg = stage.current!
-    const nodes = Array.from(svg.querySelectorAll<SVGGElement>(':scope > g'))
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const controller = new AbortController()
-    const restore = ()=>nodes.forEach((node,i)=>node.setAttribute('transform',atRest(tools[i].rest)))
-    const observer = new IntersectionObserver(([entry])=>{
-      if(entry.intersectionRatio < .3) return
-      observer.disconnect()
-      drop(nodes,controller.signal).catch(restore)
-    },{threshold:.3})
-    function stop(){
-      observer.disconnect()
-      controller.abort()
-      restore()
-    }
-    if(!reduced.matches){
-      for(const node of nodes) node.setAttribute('transform','translate(0 -100)')
-      observer.observe(svg)
-    }
-    reduced.addEventListener('change',stop)
-    return ()=>{
-      reduced.removeEventListener('change',stop)
-      stop()
-    }
-  },[replay])
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+    const update=()=>setList(reduced.matches)
+    update()
+    reduced.addEventListener('change',update)
+    return ()=>reduced.removeEventListener('change',update)
+  },[])
 
-  return <div className="tool-stage">
-    <button type="button" className="replay" onClick={()=>setReplay(n=>n+1)} aria-label="Replay falling skills">
-      <RotateCcw size={18} aria-hidden="true"/> Replay
-    </button>
-    <svg ref={stage} viewBox={`0 0 720 ${floor}`} aria-hidden="true">
-      {tools.map(({name,icon:Icon,width,tone,rest})=>
-        <g key={name} className={'tool tool-'+tone} transform={atRest(rest)}>
-          <g transform={`translate(${-width/2} -40)`}>
-            <rect width={width} height={height} rx="40" fill="var(--edge)"/>
-            <rect x="1.5" y="1.5" width={width-3} height={height-8} rx="37" stroke="var(--edge)" strokeWidth="3" fill="var(--face)"/>
-            <Icon x="24" y="19" width="36" height="36" strokeWidth={2.3}/>
-            <text x={(width+48)/2} y="50" textAnchor="middle" fill="currentColor">{name}</text>
-          </g>
-        </g>
-      )}
-    </svg>
-  </div>
+  return <>
+    <div className="skills-index">
+      <h2 id="skills-title">Skills<span>.</span></h2>
+      <div className="skill-filters" role="group" aria-label="Filter skills">
+        {Object.entries(filters).map(([name,items])=>
+          <button key={name} type="button" aria-pressed={filter===name} onClick={()=>setFilter(name)}>
+            {name}<span>{items.length}</span>
+          </button>
+        )}
+      </div>
+    </div>
+    <div className="skills-area">
+      <div className="skill-controls">
+        <p id="tool-hint" aria-live="polite">{list ? `${skills.length} tools` : <><Hand aria-hidden="true"/>Drag and throw, or tap to toss</>}</p>
+        {!list && <button type="button" onClick={()=>setReplay(n=>n+1)}><RotateCcw aria-hidden="true"/>Replay</button>}
+        <button type="button" onClick={()=>setList(!list)}>
+          {list ? <><Play aria-hidden="true"/>Play</> : <><List aria-hidden="true"/>List</>}
+        </button>
+      </div>
+      {list ? <dl className="skill-list">
+        {skills.map(([name,category,Icon])=>
+          <div key={name}><dt><Icon aria-hidden="true"/>{name}</dt><dd>{category}</dd></div>
+        )}
+      </dl> : <>
+        <a className="skip-tools" href="#contact">Skip to contact</a>
+        <Playground skills={skills} replay={replay} onUnavailable={setList}/>
+      </>}
+    </div>
+  </>
+
 }

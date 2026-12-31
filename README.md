@@ -17,7 +17,7 @@ This portfolio turns a personal story into a scroll-led visual experience. A cri
 - Journey cards for education, teaching, SkillForge and hackathon experience
 - Achievements and Certifications gallery with certificate viewer
 - Public Credly badge index grouped by issuer
-- Skills with a replayable tool drop and a static reduced-motion layout
+- 34 tools across six categories. Drag and throw a tool, tap to toss it, or switch to a grouped filter and list view. Reduced motion opens the list by default.
 - Coding profiles, phone, WhatsApp and email links, plus an optional Web3Forms contact form
 - Responsive mobile menu with keyboard and Escape support
 - Reduced-motion layouts for the main interactions
@@ -49,7 +49,7 @@ The build exports a static site under `out/` for GitHub Pages at `/portfolio/`.
 
 ## Contact form
 
-Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to the **public form key** from [Web3Forms](https://app.web3forms.com/) in `.env.local` for development and in the GitHub Actions repository variables for Pages. Rebuild after changing it. Without a key, the footer offers direct contact links. A failed submission keeps the visitor’s draft intact.
+Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to the **public form key** from [Web3Forms](https://app.web3forms.com/) in `.env.local` for development and in the GitHub Actions repository variables for Pages. Rebuild after changing it. Without a key, visitors can open a draft in Gmail and send it themselves. Direct contact links are always available. A failed submission keeps the visitor’s draft intact.
 
 ## Content and media
 

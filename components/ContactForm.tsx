@@ -5,6 +5,7 @@ import { useState, type FormEvent } from 'react'
 
 // Web3Forms routes submissions by a public, form-specific key.
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+const messageField = accessKey ? 'message' : 'body'
 
 export function ContactForm({email}:{email:string}){
   const [status,setStatus] = useState<'idle'|'sending'|'accepted'|'error'>('idle')
@@ -15,7 +16,7 @@ export function ContactForm({email}:{email:string}){
     if(status==='sending') return
     const data = new FormData(form)
     if(data.get('botcheck')) return
-    for(const key of ['name','email','message']){
+    for(const key of ['name','email',messageField]){
       const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement
       if(!field.value.trim()){
         field.setCustomValidity('Please fill in this field.')
@@ -23,6 +24,17 @@ export function ContactForm({email}:{email:string}){
         return
       }
       data.set(key,field.value.trim())
+    }
+    if(!accessKey){
+      // The visitor reviews the draft and sends it from their own Gmail account.
+      const draft = new URL('https://mail.google.com/mail/')
+      draft.searchParams.set('view','cm')
+      draft.searchParams.set('fs','1')
+      draft.searchParams.set('to',email)
+      draft.searchParams.set('su','Portfolio inquiry from '+data.get('name'))
+      draft.searchParams.set('body',`${data.get(messageField)}\n\n${data.get('name')}\n${data.get('email')}`)
+      window.open(draft.href,'_blank','noopener,noreferrer')
+      return
     }
     setStatus('sending')
     try {
@@ -37,29 +49,29 @@ export function ContactForm({email}:{email:string}){
     }
   }
 
-  if(!accessKey) return <div className="contact-invite">
-    <p>I’m open to internships, project collaborations and teaching opportunities.</p>
-    <a className="pill primary" href={'mailto:'+email}>Email me <ArrowUpRight aria-hidden="true"/></a>
-  </div>
-
-  return <form className="contact-form" aria-label="Send a message" action="https://api.web3forms.com/submit" method="post"
+  return <form className="contact-form" aria-label="Send a message" action={accessKey?'https://api.web3forms.com/submit':'https://mail.google.com/mail/'} method={accessKey?'post':'get'}
     onSubmit={submit} onInput={event=>{
       const field = event.target as HTMLInputElement | HTMLTextAreaElement
       field.setCustomValidity('')
       if(status!=='sending') setStatus('idle')
     }}>
-    <input type="hidden" name="access_key" value={accessKey}/>
-    <input type="hidden" name="subject" value="New portfolio message for Hari Harsha"/>
-    <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off"/>
+    {accessKey ? <>
+      <input type="hidden" name="access_key" value={accessKey}/>
+      <input type="hidden" name="subject" value="New portfolio message for Hari Harsha"/>
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off"/>
+    </> : <>
+      <input type="hidden" name="view" value="cm"/>
+      <input type="hidden" name="to" value={email}/>
+    </>}
     <fieldset disabled={status==='sending'}>
       <label>Your name<input name="name" autoComplete="name" required maxLength={100}/></label>
       <label>Your email<input type="email" name="email" autoComplete="email" required maxLength={254}/></label>
-      <label>Message<textarea name="message" rows={4} maxLength={3000} required data-lenis-prevent=""/></label>
+      <label>Message<textarea name={messageField} rows={4} maxLength={3000} required data-lenis-prevent=""/></label>
       <div className="submit-row">
         <button className="pill primary" type="submit">
-          {status==='sending'?'Sending…':'Send message'} <ArrowUpRight aria-hidden="true"/>
+          {!accessKey?'Open in Gmail':status==='sending'?'Sending…':'Send message'} <ArrowUpRight aria-hidden="true"/>
         </button>
-        <small>Delivered by <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Web3Forms</a></small>
+        <small>{accessKey ? <>Delivered by <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Web3Forms</a></> : 'Review and send in Gmail.'}</small>
       </div>
     </fieldset>
     <p role="status">

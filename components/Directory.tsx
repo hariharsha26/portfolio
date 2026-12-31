@@ -21,15 +21,6 @@ export function Directory(){
     <Journey/>
     <Achievements/>
     <section id="skills" className="cream" aria-labelledby="skills-title">
-      <div>
-        <h2 id="skills-title">Skills<span>.</span></h2>
-        <dl className="skill-list">
-          <div><dt>Data analysis</dt><dd>Excel, Power BI, SQL and MySQL</dd></div>
-          <div><dt>Programming</dt><dd>Python, Java and TypeScript</dd></div>
-          <div><dt>Machine learning</dt><dd>TensorFlow and NumPy</dd></div>
-          <div><dt>Web development</dt><dd>React, Git and GitHub</dd></div>
-        </dl>
-      </div>
       <SkillDrop/>
     </section>
     <footer id="contact" aria-labelledby="contact-title">
