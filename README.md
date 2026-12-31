@@ -1,17 +1,67 @@
 # Hari Harsha · macOS-style-portfolio
 
-Run `npm ci` and then `npm run dev -- --hostname 127.0.0.1 --port 3010`. Open [the local preview](http://127.0.0.1:3010). The intro plays once per tab. Click, scroll or press a key to skip it. Open a fresh tab at the root URL to replay the intro.
+> A crimson-and-cream portfolio for a Data Science student who builds practical products, explores AI and designs digital experiences.
 
-The preview includes the hero, About, three project galleries, the 2027 calendar, [Journey](http://127.0.0.1:3010/#journey) and [Achievements & Certifications](http://127.0.0.1:3010/#achievements). The Skills and Contact sections still use compact layouts. Email form delivery is pending. Nothing is deployed by these commands.
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![GSAP](https://img.shields.io/badge/animation-GSAP-88CE02?logo=greensock&logoColor=111111)](https://gsap.com/) [![License](https://img.shields.io/badge/license-personal-lightgrey)](#license)
 
-## Assets
+## The idea
 
-- `public/hari.png` is the current monochrome portrait cutout. Replace with a transparent waist-up portrait at the same path. The current dimensions are 1151 × 1366. Adjust the image position in `app/globals.css` if the pose changes.
-- `public/hari-harsha-resume.pdf` is the résumé download. It contains the public contact details approved for the portfolio.
-- `components/Signature.tsx` holds the vector signature and stroke masks. The ribbon uses layered SVG paths in `components/Ribbon.tsx`.
-- Project screenshots and the supplied PromptShield video live in `public/media/projects/`.
-- Update milestones in `components/Journey.tsx`. To replace an icon, use a public image path in the milestone's `image` field and remove its `icon` field. The ELEXCENTRA entry shows this pattern.
-- Edit `components/credentials.ts` to change the course score, filters, gallery entries and verification links. The viewer supports multiple images per entry, left and right arrow keys, Escape and full-size image links. Put public copies of certificates and photos in `public/media/journey/`. Keep private letters and source PDFs outside `public`.
-- The Badges filter lists the public badge links by issuer. Update the list in `components/credly.ts` when you earn another badge.
+This portfolio turns a personal story into a scroll-led visual experience. A crimson ribbon travels through the page, oversized typography anchors each chapter, and responsive cards bring education, projects and credentials into view.
 
-Run `npm run typecheck` and `npm run build` to check the production build. The local review video and research notes are excluded from Git.
+## What is included
+
+- Hero with portrait, signature, role rotation and smooth-scroll motion
+- About section with the verified Internshala AI in Data Science result of **94%**
+- Interactive project previews for PromptShield, SnapToSolve and VoteGuard
+- 2027 project calendar with coming-soon placeholders
+- Journey cards for education, teaching, SkillForge and hackathon experience
+- Achievements and Certifications gallery with certificate viewer
+- Public Credly badge index grouped by issuer
+- Responsive mobile menu with keyboard and Escape support
+- Reduced-motion layouts for the main interactions
+- Compressed PromptShield project video with audio preserved
+
+## Stack
+
+Next.js · React · TypeScript · GSAP · Lenis · Tailwind CSS · Lucide React
+
+## Run it locally
+
+```bash
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3010
+```
+
+Open [http://127.0.0.1:3010](http://127.0.0.1:3010).
+
+The intro can be skipped with a click, scroll or key press. Use a fresh tab to see it again.
+
+## Useful commands
+
+```bash
+npm run typecheck
+npm run build
+npm run start
+```
+
+## Content and media
+
+- `components/Journey.tsx` contains the editable journey timeline.
+- `components/credentials.ts` contains certificates, events and gallery entries.
+- `components/credly.ts` contains public Credly badge links.
+- `public/media/projects/` contains project screenshots and the PromptShield video.
+- `public/media/journey/` contains approved public certificate and event images.
+- `public/hari-harsha-resume.pdf` is the résumé download.
+
+Private source folders, planning notes, test recordings and local screenshots are excluded from the repository.
+
+## Links
+
+- [Live repository](https://github.com/hariharsha26/macOS-style-portfolio)
+- [GitHub](https://github.com/hariharsha26)
+- [LinkedIn](https://www.linkedin.com/in/hari-harsha-ummidi-9329a7382/)
+- [Credly badges](https://www.credly.com/users/hari-harsha-ummidi.80197d3a/badges/credly)
+
+## License
+
+Personal portfolio source. Please ask before reusing the personal content, portrait, résumé or certificate media.
