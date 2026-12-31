@@ -1,4 +1,4 @@
-# Hari Harsha · portfolio
+# Hari Harsha · macOS-style-portfolio
 
 Run `npm ci` and then `npm run dev -- --hostname 127.0.0.1 --port 3010`. Open [the local preview](http://127.0.0.1:3010). The intro plays once per tab. Click, scroll or press a key to skip it. Open a fresh tab at the root URL to replay the intro.
 
