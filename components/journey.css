@@ -1,0 +1,73 @@
+#journey{
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 60% 38%,#21161a 0%,transparent 52%),var(--ink);
+}
+#journey::after{content:"";display:block;height:clamp(54px,7vw,120px)}
+.journey-stage{position:relative;padding:clamp(90px,9vw,160px) 0 8vw;z-index:-1}
+.journey-stage svg{display:none}
+#journey-title{
+  text-align:center;
+  font:920 22.5vw/.95 var(--display);
+  letter-spacing:-.071em;
+  padding-right:.06em;
+  text-shadow:.006em .008em #d6133f,.013em .016em #b8092e,.02em .024em #980124,.027em .032em #72001c;
+}
+#journey-title span{color:var(--accent)}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.6vw;padding-inline:6vw}
+.milestones li{position:relative;align-self:start;scroll-margin-block:18svh}
+.milestones article{
+  font-size:clamp(15px,1.14vw,22px);
+  padding:1.55em;
+  color:var(--ink);
+  background:var(--cream);
+  border-radius:1.1em;
+  border:1px solid #ffffff29;
+  box-shadow:0 14px 46px #0005,0 3px 6px #0002;
+  transition:scale .32s cubic-bezier(.2,.8,.2,1),rotate .35s,box-shadow .35s;
+  scroll-margin-block:18svh;
+}
+.milestones li:nth-child(2) article,.milestones li:nth-child(5) article{background:linear-gradient(125deg,#d0103b,#ad032d);color:var(--cream)}
+.milestones li:nth-child(3) article,.milestones li:nth-child(4) article{background:linear-gradient(135deg,#2a2529,#161517);color:var(--cream)}
+.milestone-meta{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-bottom:1.65em}
+.milestone-meta span{font-size:.78em;text-transform:uppercase;font-weight:760;letter-spacing:.065em}
+.milestone-meta svg{background:var(--red);color:var(--cream);width:3.1em;height:3.1em;padding:.65em;border-radius:50%}
+.milestones li:nth-child(3n + 2) .milestone-meta svg{background:var(--cream);color:var(--red)}
+.milestones img{width:100%;height:clamp(105px,9vw,190px);object-fit:cover;object-position:50% 33%;border-radius:.6em;margin:-.85em 0 1em}
+.milestones h3{font:810 2.1em/.99 var(--display);letter-spacing:-.043em;text-wrap:balance;margin-bottom:.34em}
+.milestones strong,.milestones article a{display:inline-flex;align-items:center;gap:.32em;font-weight:760;font-size:1.03em}
+.milestones article a{border-bottom:1px solid}
+.milestones article a:hover{border-color:transparent}
+.milestones p{margin-top:1em;padding-top:1em;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);font-weight:480;letter-spacing:-.012em;line-height:1.48}
+.milestones article:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.journey-next{display:flex;width:fit-content;align-items:center;gap:.65em;font-weight:700;margin:6vw var(--gutter) 0 auto;border-bottom:1px solid;padding-bottom:5px;font-size:clamp(16px,1.4vw,26px)}
+.journey-next:hover{color:var(--accent)}
+
+@media(min-width:960px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+  .journey-stage{position:sticky;top:0;height:100svh;padding:0;display:grid;align-items:center}
+  .journey-stage svg{position:absolute;display:block;inset:0;width:100%;height:100%;z-index:-1}
+  #journey-title{translate:0 -11svh}
+  .milestones{margin-top:-48svh;row-gap:clamp(18svh,24vw,43svh);padding-bottom:24svh}
+  .milestones li:nth-child(1){--angle:-5deg}
+  .milestones li:nth-child(2){--angle:4deg;margin-top:12svh}
+  .milestones li:nth-child(3){--angle:-3deg;margin-top:3svh}
+  .milestones li:nth-child(4){--angle:4deg;margin-top:8svh}
+  .milestones li:nth-child(5){--angle:-5deg}
+  .milestones li:nth-child(6){--angle:5deg;margin-top:13svh}
+  .milestones article{rotate:var(--angle);padding-block:1.35em}
+  .milestone-meta{margin-bottom:1.3em}
+  .milestones p{margin-top:.82em;padding-top:.82em}
+  .milestones li:is(:hover,:focus-within){z-index:2}
+  .milestones li:is(:hover,:focus-within) article{rotate:0deg;scale:1.095;box-shadow:0 24px 70px #0009}
+  .journey-next{margin-top:0}
+}
+@media(max-width:959px){
+  .milestones{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:var(--gutter)}
+}
+@media(max-width:645px){
+  .milestones{grid-template-columns:1fr;gap:22px}
+  .milestones h3{font-size:1.9em}
+  .milestones img{height:45vw}
+  .milestone-meta{margin-bottom:1.1em}
+  .journey-next{margin-top:3em}
+}

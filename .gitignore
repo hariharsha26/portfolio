@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.checks/
+# Keep local planning material and reference images out of deployments.
+/motion-review.html
+/*.png
+/Hari-Harsha-preview.mp4
+/portfolio-brief.md
+/desktop-motion-guide.md
+/project photos&videos/
+/AGENTS.md
+/.checks/
+/motion-review.html
