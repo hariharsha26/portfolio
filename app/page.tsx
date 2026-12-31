@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { assetPath } from '../lib/assetPath'
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
 import { BackRibbon, FrontRibbon } from '../components/Ribbon'
 import { Badges } from '../components/Badges'
@@ -28,7 +29,7 @@ function Hero(){
     <Wordmark/>
     <div className="art" aria-hidden="true">
       <BackRibbon/>
-      <div className="photo"><Image src="/hari.png" alt="" width={1151} height={1366} preload unoptimized /></div>
+      <div className="photo"><Image src={assetPath('/hari.png')} alt="" width={1151} height={1366} preload unoptimized /></div>
       <FrontRibbon/>
       <Badges/>
     </div>
@@ -41,7 +42,7 @@ function Hero(){
       <p>I use Python, SQL and Power BI to find patterns in data and explain what they mean.</p>
       <div className="actions flex items-center gap-3">
         <a className="pill primary" href="#projects">View projects <ArrowUpRight/></a>
-        <a className="pill secondary" href="/hari-harsha-resume.pdf" download>Résumé <Download/></a>
+        <a className="pill secondary" href={assetPath('/hari-harsha-resume.pdf')} download>Résumé <Download/></a>
       </div>
     </div>
     <a className="explore flex items-center gap-3" href="#about"><ArrowDown size={20}/> Scroll to explore</a>

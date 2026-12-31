@@ -3,6 +3,7 @@ import {useRef,useState, type MouseEvent} from 'react'
 import {ArrowUpRight,ArrowLeft,ArrowRight,Maximize2,Minimize2,X} from 'lucide-react'
 import Image from 'next/image'
 import './projects.css'
+import { assetPath } from '../lib/assetPath'
 
 const projects = [
   {
@@ -30,7 +31,7 @@ const projects = [
   }
 ]
 const upcoming=['January','February','March','April','May','June','July','August','September','October','November','December']
-const src=(id:string)=>'/media/projects/'+id+(id.includes('.')?'':'.png')
+const src=(id:string)=>assetPath('/media/projects/'+id+(id.includes('.')?'':'.png'))
 
 export function Projects(){
   const dialog=useRef<HTMLDialogElement>(null)

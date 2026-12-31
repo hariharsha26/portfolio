@@ -1,4 +1,5 @@
 import { aiFundamentals, communication, problemSolving } from './credly'
+import { assetPath } from '../lib/assetPath'
 
 export const internshalaScore = 94
 export const categories = ['Highlights', 'Events', 'Certificates', 'Badges'] as const
@@ -15,9 +16,9 @@ export type Credential = {
   verify?: {url: string, label: string}
 }
 
-const certificate = (index: number) => [{src:'/media/journey/certificate-'+index+'.webp',label:'Certificate'}]
+const certificate = (index: number) => [{src:assetPath('/media/journey/certificate-'+index+'.webp'),label:'Certificate'}]
 const credly = (url: string) => ({url,label:'View on Credly'})
-export const teamPhoto = '/media/projects/promptshield/image3.jpg'
+export const teamPhoto = assetPath('/media/projects/promptshield/image3.jpg')
 
 export const credentials: Credential[] = [
   {
@@ -32,7 +33,7 @@ export const credentials: Credential[] = [
     description:'My team built the first version of PromptShield in 4½ hours. Our prototype screened AI prompts for attempts to override the model’s instructions.',
     media:[
       {src:teamPhoto,label:'Team photo',photo:true},
-      {src:'/media/journey/elexcentra.jpg',label:'Participation certificate'}
+      {src:assetPath('/media/journey/elexcentra.jpg'),label:'Participation certificate'}
     ]
   },
   {
@@ -43,12 +44,12 @@ export const credentials: Credential[] = [
   },
   {
     title:'Google Cloud & DevOps', issuer:'Google Skills', date:'15–16 May 2026',
-    group:'Badges', media:[{src:'/media/journey/cloud.jpg',label:'Eight Google Skills badges'}],
+    group:'Badges', media:[{src:assetPath('/media/journey/cloud.jpg'),label:'Eight Google Skills badges'}],
     description:'I earned five skill badges covering BigQuery, Kubernetes, DevOps workflows, cloud security and machine learning APIs, plus three Google Skills Arcade badges.'
   },
   {
     title:'Cloud infrastructure & apps', issuer:'Google Skills', date:'12–14 May 2026',
-    group:'Badges', media:[{src:'/media/journey/cloud-foundations.jpg',label:'Eight Google Skills badges'}],
+    group:'Badges', media:[{src:assetPath('/media/journey/cloud-foundations.jpg'),label:'Eight Google Skills badges'}],
     description:'These six skill badges cover Google Cloud networking, compute, websites, Kubernetes deployments and App Engine. I also earned two Arcade badges.'
   },
   {
@@ -96,15 +97,15 @@ export const credentials: Credential[] = [
   },
   {
     title:'Supersus Hackathon 4.0', issuer:'VIIT · VISTA 2K25', date:'September 2025',
-    group:'Events', media:[{src:'/media/journey/supersus.jpg',label:'Participation certificate'}],
+    group:'Events', media:[{src:assetPath('/media/journey/supersus.jpg'),label:'Participation certificate'}],
     description:'I took part in the Supersus Hackathon at VIIT. We split responsibilities across the team and coordinated our work during the event.'
   },
   {
     title:'Government Polytechnic Colleges Fest', issuer:'Polytech Fest', date:'December 2024',
     group:'Events', description:'We showed visitors how a camera can turn hand gestures into mouse clicks and how a model can spot disease in leaf photos. A few students told us they wanted to become software engineers after the demo.',
     media:[
-      {src:'/media/journey/polytech.jpg',label:'Plant disease project',photo:true},
-      {src:'/media/journey/demo.jpg',label:'Live demonstration',photo:true}
+      {src:assetPath('/media/journey/polytech.jpg'),label:'Plant disease project',photo:true},
+      {src:assetPath('/media/journey/demo.jpg'),label:'Live demonstration',photo:true}
     ]
   }
 ]
