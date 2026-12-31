@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "check:export": "node scripts/check-export.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

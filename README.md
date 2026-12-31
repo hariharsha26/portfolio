@@ -4,6 +4,8 @@
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![GSAP](https://img.shields.io/badge/animation-GSAP-88CE02?logo=greensock&logoColor=111111)](https://gsap.com/) [![License](https://img.shields.io/badge/license-personal-lightgrey)](#license)
 
+[![Hari Harsha’s portfolio home page](public/portfolio-preview.jpg)](https://hariharsha26.github.io/portfolio/)
+
 ## The idea
 
 This portfolio turns a personal story into a scroll-led visual experience. A crimson ribbon travels through the page, oversized typography anchors each chapter, and responsive cards bring education, projects and credentials into view.
@@ -43,9 +45,10 @@ The intro can be skipped with a click, scroll or key press. Use a fresh tab to s
 ```bash
 npm run typecheck
 npm run build
+npm run check:export
 ```
 
-The build exports a static site under `out/` for GitHub Pages at `/portfolio/`.
+The build exports a static site under `out/` for GitHub Pages at `/portfolio/`. The deployment checks asset paths, internal anchors, the sitemap and the social preview before uploading the site.
 
 ## Contact form
 
@@ -53,6 +56,8 @@ Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to the **public form key** from [Web3Form
 
 ## Content and media
 
+- `lib/site.ts` contains the published URL and public profile links.
+- `public/portfolio-preview.jpg` is a 1200 × 630 screenshot used for shared links.
 - `components/Journey.tsx` contains the editable journey timeline.
 - `components/credentials.ts` contains certificates, events and gallery entries.
 - `components/credly.ts` contains public Credly badge links.

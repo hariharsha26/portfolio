@@ -1,5 +1,7 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { assetPath } from '../lib/assetPath'
+import { profiles, siteUrl } from '../lib/site'
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
 import { BackRibbon, FrontRibbon } from '../components/Ribbon'
 import { Badges } from '../components/Badges'
@@ -7,6 +9,30 @@ import { Header } from '../components/Header'
 import { Motion } from '../components/Motion'
 import { Directory } from '../components/Directory'
 import { internshalaScore } from '../components/credentials'
+
+const title = 'Hari Harsha — Data Analyst & Web Developer'
+const description = 'Explore Hari Harsha Ummidi’s work in data analysis, machine learning and web development, including PromptShield, SnapToSolve and VoteGuard.'
+const preview = {
+  url: siteUrl+'portfolio-preview.jpg', width:1200, height:630,
+  alt: 'Hari Harsha’s portfolio with his portrait, signature and crimson ribbon',
+}
+
+export const metadata: Metadata = {
+  title, description,
+  alternates: {canonical:siteUrl},
+  openGraph: {title, description, type:'website', url:siteUrl, images:[preview]},
+  twitter: {title, description, card:'summary_large_image', images:[preview]},
+}
+
+const profile = {
+  '@context':'https://schema.org',
+  '@type':'ProfilePage',
+  url:siteUrl,
+  mainEntity:{
+    '@type':'Person', name:'Hari Harsha Ummidi', alternateName:'Hari Harsha',
+    url:siteUrl, image:siteUrl+'hari.webp', sameAs:profiles.map(([,url])=>url),
+  },
+}
 
 function Wordmark(){
   return <h1 className="wordmark" aria-label="Hari Harsha">
@@ -29,13 +55,13 @@ function Hero(){
     <Wordmark/>
     <div className="art" aria-hidden="true">
       <BackRibbon/>
-      <div className="photo"><Image src={assetPath('/hari.png')} alt="" width={1151} height={1366} preload unoptimized /></div>
+      <div className="photo"><Image src={assetPath('/hari.webp')} alt="" width={1151} height={1366} preload unoptimized /></div>
       <FrontRibbon/>
       <Badges/>
     </div>
     <div className="intro">
       <div className="available flex items-center"><i/> Open to opportunities</div>
-      <div className="role" aria-label="Data Analyst, AI/ML Enthusiast and Web Developer">
+      <div className="role" role="group" aria-label="Data Analyst, AI/ML Enthusiast and Web Developer">
         {['Data Analyst','AI/ML Enthusiast','Web Developer'].map(role=>
          <span key={role} aria-hidden="true">{role}<b>.</b></span>)}
       </div>
@@ -78,6 +104,7 @@ function About(){
 
 export default function Page(){
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(profile).replace(/</g,'\\u003c')}}/>
     <a className="skip" href="#projects">Skip to work</a>
     <Header/>
     <main><Hero/><About/><Directory/></main>

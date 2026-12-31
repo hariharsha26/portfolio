@@ -99,14 +99,22 @@ function journeyMotion(){
 
 function entrance(){
   const cover=get('.loader')
-  if(window.scrollY>10 || location.hash || sessionStorage.getItem('intro-seen')){
+  // Storage may be disabled in a private or embedded browser.
+  let storage:Storage | undefined
+  try {
+    if(sessionStorage.getItem('intro-seen')) return
+    storage=sessionStorage
+  } catch {
+    return
+  }
+  if(window.scrollY>10 || location.hash){
     cover.hidden=true
     return
   }
   cover.hidden=false
   const tl=gsap.timeline({onComplete:()=>{
     cover.hidden=true
-    sessionStorage.setItem('intro-seen','yes')
+    try {storage?.setItem('intro-seen','yes')} catch { /* A full quota only affects replay. */ }
   }})
   tl.set(cover,{autoAlpha:1})
     .fromTo('.ink-0',{attr:{'stroke-dashoffset':1}},{attr:{'stroke-dashoffset':0},duration:.82,ease:'power2.inOut'})
@@ -120,10 +128,12 @@ function entrance(){
   cover.addEventListener('click',finish)
   window.addEventListener('keydown',finish,{once:true})
   window.addEventListener('wheel',finish,{once:true,passive:true})
+  window.addEventListener('touchstart',finish,{once:true,passive:true})
   return ()=>{
     cover.removeEventListener('click',finish)
     window.removeEventListener('keydown',finish)
     window.removeEventListener('wheel',finish)
+    window.removeEventListener('touchstart',finish)
     cover.hidden=true
   }
 }
@@ -165,9 +175,11 @@ export function Motion(){
       const roles=gsap.utils.toArray<HTMLElement>('.role > span')
       const cycle=gsap.timeline({repeat:-1})
       for(let i=0;i<roles.length;i++){
-        cycle.to(roles[i],{autoAlpha:0,yPercent:-22,duration:.28,ease:'power2.in'},'+=2.6')
-        cycle.fromTo(roles[(i+1)%roles.length],{autoAlpha:0,yPercent:25},{autoAlpha:1,yPercent:0,duration:.35,ease:'power2.out',immediateRender:false},'-=.06')
+        cycle.to(roles[i],{autoAlpha:0,yPercent:-22,duration:.22,ease:'power2.in'},'+=2.6')
+        cycle.fromTo(roles[(i+1)%roles.length],{autoAlpha:0,yPercent:25},{autoAlpha:1,yPercent:0,duration:.26,ease:'power2.out',immediateRender:false})
       }
+      ScrollTrigger.create({trigger:'#home', start:'top top', end:'bottom top',
+        onLeave:()=>cycle.pause(), onEnterBack:()=>cycle.resume()})
       return ()=>{
         stopIntro?.()
         gsap.ticker.remove(step)

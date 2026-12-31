@@ -5,14 +5,9 @@ import { ContactForm } from './ContactForm'
 import { Projects } from './Projects'
 import { Journey } from './Journey'
 import { Achievements } from './Achievements'
+import { profiles } from '../lib/site'
 import './directory.css'
 
-const profiles = [
-  ['GitHub','https://github.com/hariharsha26'],
-  ['LinkedIn','https://www.linkedin.com/in/hari-harsha-ummidi-9329a7382/'],
-  ['CodeChef','https://www.codechef.com/users/dynamaxgamer26'],
-  ['LeetCode','https://leetcode.com/u/hariharsha56/']
-]
 const email = 'hariharshahello@gmail.com'
 
 export function Directory(){

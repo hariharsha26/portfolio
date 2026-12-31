@@ -1,0 +1,42 @@
+.missing {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:center;
+  min-height:100svh;
+  padding:110px var(--gutter);
+  background:radial-gradient(ellipse at 71% 65%,#21191c,transparent 54%);
+}
+.missing .logo {position:absolute;top:3svh;left:var(--gutter)}
+.missing-message h1 {font:880 7.4vw/.94 var(--display);letter-spacing:-.055em;max-width:4.7em}
+.missing-message span {color:var(--red)}
+.missing-message a {margin-top:clamp(22px,4vw,60px)}
+.missing-art {
+  position:absolute;
+  inset:auto 0 auto auto;
+  width:100%;
+  aspect-ratio:1440/810;
+  transform:translateY(-8%);
+  z-index:-1;
+}
+.missing-art strong {
+  position:absolute;
+  z-index:3;
+  left:66.5%;
+  top:52%;
+  translate:-50% -50%;
+  font:900 24vw/1 var(--display);
+  letter-spacing:-.065em;
+  text-shadow:.045em .055em var(--red);
+}
+@media (orientation:landscape) and (max-width:740px){
+  .missing {padding-block:70px 32px}
+  .missing-message a {padding:11px 14px;font-size:14px;gap:7px}
+}
+@media (max-aspect-ratio: 1/1){
+  .missing {align-content:center;padding-block:80px 48px;gap:20vw}
+  .missing-art {position:relative;width:160vw;left:-63vw;transform:none;margin-top:-26vw}
+  .missing-art strong {font-size:39vw}
+  .missing-art .front > g[mask] {display:none}
+  .missing-message h1 {font-size:11.4vw;max-width:none}
+}

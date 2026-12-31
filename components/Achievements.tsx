@@ -67,7 +67,12 @@ export function Achievements(){
     <div className="collection-items">
       {entries.map(({title,issuer,media,date},i)=>
         <button key={title} className="credential" aria-haspopup="dialog"
-          onClick={()=>{select(i);dialog.current?.showModal()}}>
+          onClick={()=>{
+            select(i)
+            const viewer=dialog.current!
+            viewer.showModal()
+            viewer.scrollTop=0
+          }}>
           <span className={'credential-cover'+(media[0].photo?' event-photo':'')}>
             <Image src={media[0].src} width={600} height={400} alt="" unoptimized/>
             <span><ArrowUpRight aria-hidden="true"/></span>

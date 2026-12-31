@@ -31,7 +31,7 @@ const projects = [
   }
 ]
 const upcoming=['January','February','March','April','May','June','July','August','September','October','November','December']
-const src=(id:string)=>assetPath('/media/projects/'+id+(id.includes('.')?'':'.png'))
+const src=(id:string)=>assetPath('/media/projects/'+id+(id.includes('.')?'':'.webp'))
 
 export function Projects(){
   const dialog=useRef<HTMLDialogElement>(null)
@@ -46,6 +46,7 @@ export function Projects(){
     const el=dialog.current!
     select(i);setSlide(0);expand(false)
     el.showModal()
+    el.scrollTop=0
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
       el.animate([{transform:'translate('+(box.x+box.width/2-innerWidth/2)+'px,'+(box.y+box.height/2-innerHeight/2)+'px) scale(.38)',opacity:.2},{transform:'none',opacity:1}],{duration:390,easing:'cubic-bezier(.16,1,.3,1)'})
   }
