@@ -1,4 +1,4 @@
-# Hari Harsha · macOS-style-portfolio
+# Hari Harsha · Portfolio
 
 > A crimson-and-cream portfolio for a Data Science student who builds practical products, explores AI and designs digital experiences.
 
@@ -57,7 +57,8 @@ Private source folders, planning notes, test recordings and local screenshots ar
 
 ## Links
 
-- [Live repository](https://github.com/hariharsha26/macOS-style-portfolio)
+- [Portfolio repository](https://github.com/hariharsha26/portfolio)
+- [Older macOS-style portfolio](https://github.com/hariharsha26/macOS-style-portfolio)
 - [GitHub](https://github.com/hariharsha26)
 - [LinkedIn](https://www.linkedin.com/in/hari-harsha-ummidi-9329a7382/)
 - [Credly badges](https://www.credly.com/users/hari-harsha-ummidi.80197d3a/badges/credly)
