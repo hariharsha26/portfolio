@@ -1,0 +1,146 @@
+#skills, #contact {
+  --line: clamp(8px, 1.2vw, 26px);
+  --turn: clamp(28px, 3.5vw, 80px);
+  display: grid;
+  position: relative;
+  padding-inline: var(--gutter);
+}
+#skills {
+  grid-template-columns: 36% 59%;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: clamp(92px, 8vw, 175px);
+  padding-bottom: calc(var(--line) + var(--turn));
+}
+#skills::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  border-top: 1px solid #1f101339;
+}
+#skills h2 {font-size:clamp(74px, 10vw, 210px); margin-bottom: .25em}
+.skill-list {padding-bottom: 2vw}
+.skill-list div {border-top: 1px solid #1f101339; padding: 1.12vw 0}
+.skill-list dt {font: 770 clamp(21px, 2.05vw, 44px)/1.15 var(--display); letter-spacing: -.04em}
+.skill-list dd {margin-top: .32em; font-size: clamp(15px, 1.24vw, 26px); color: #504042}
+.tool-stage {position: relative}
+.tool-stage > svg {width: 100%; overflow: hidden; display: block}
+.tool {font: 790 38px var(--display); letter-spacing: -1.5px}
+.tool-ink {--face: #19171b; --edge: var(--ink); color: var(--cream)}
+.tool-paper {--face: #fffaf1; --edge: var(--ink); color: var(--ink)}
+.tool-red {--face: var(--red); --edge: #850222; color: var(--cream)}
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  min-height: 44px;
+  font-weight: 720;
+}
+.replay:hover {color: var(--red)}
+@media (prefers-reduced-motion:reduce), (scripting:none) {
+  .replay {display: none}
+}
+
+/* The landing rail curls into the footer and stops beside the email address. */
+#skills::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--gutter) 0 var(--gutter);
+  height: calc(var(--line) + var(--turn));
+  border: solid var(--red);
+  border-width: var(--line) 0 0 var(--line);
+  border-radius: var(--turn) var(--line) 0 0;
+}
+#contact {
+  overflow: clip;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  background: var(--ink);
+  color: var(--cream);
+  --top: clamp(104px, 10vw, 210px);
+  gap: clamp(52px, 7vw, 150px) 5vw;
+  padding-block: var(--top) clamp(24px, 3vw, 55px);
+  font-size: clamp(16px, 1.22vw, 25px);
+}
+.contact-info {padding-left: calc(var(--turn) + var(--line))}
+#contact h2 {font-size: clamp(54px, 6.55vw, 142px); margin-bottom: .52em}
+#contact a {display: inline-flex; align-items: center; gap: .4em; min-height: 44px}
+#contact a:not(.pill):hover {color: #ff5878}
+#contact a svg {width: 1.1em; height: 1.1em; flex-shrink: 0}
+.email {
+  font: 680 clamp(18px, 2.5vw, 52px) var(--display);
+  letter-spacing: -.035em;
+  position: relative;
+}
+.email::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  bottom: calc(50% - var(--line)/2);
+  left: calc(-1 * (var(--turn) + var(--line)));
+  width: var(--turn);
+  height: calc(var(--top) + 22vw + 44px);
+  border: solid var(--red);
+  border-width: 0 0 var(--line) var(--line);
+  border-radius: 0 0 var(--line) var(--turn);
+}
+.direct-links, .profiles {display: flex; align-items: center; flex-wrap: wrap; column-gap: 1.6em}
+.direct-links {margin-top: .7em}
+.direct-links svg {color: var(--accent)}
+.profiles {margin-top: 3.6em; font-weight: 700; column-gap: 1.3em}
+.profiles a {border-bottom: 1px solid #fff2df57}
+.contact-form fieldset {display: grid; gap: 1.55em; min-width: 0}
+.contact-form label {display: block; font-weight: 700}
+.contact-form input:not([hidden]), .contact-form textarea {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #fff2df75;
+  padding: .5em 0;
+  font-weight: 450;
+  border-radius: 0;
+  scroll-margin-block: 100px;
+}
+.contact-form textarea {resize: vertical; min-height: 6em}
+.contact-form :is(input,textarea):focus {outline: 0; border-color: var(--accent); box-shadow: 0 2px var(--accent)}
+.contact-form :disabled {cursor: wait}
+.submit-row {display: flex; flex-wrap: wrap; align-items: center; gap: .25em 1em}
+.contact-form small {color: #c4bdb4; font-size: .8em}
+.contact-form a {text-decoration: underline; text-underline-offset: 3px}
+.contact-form p:not(:empty) {margin-top: 1em}
+.contact-invite {align-self: center}
+.contact-invite p {max-width: 27em; font-size: 1.3em; margin-bottom: 1.25em}
+.end {grid-column: 1/-1; border-top: 1px solid #fff2df42; padding-top: 24px}
+.end .signature {width: clamp(56px, 5vw, 98px)}
+
+@media(min-width: 851px) and (max-width: 1060px) {
+  .profiles {display:grid; grid-template-columns: 1fr 1fr; margin-top: 2em}
+  .profiles a {justify-content: space-between}
+}
+@media(max-width: 850px) {
+  #skills, #contact {grid-template-columns: 1fr}
+  .skill-list {display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; padding: 0}
+  .skill-list div {padding: 16px 0}
+  .tool-stage {width: min(100%, 580px); justify-self: center; margin-top: 12px}
+  .replay {bottom: auto; top: 0; z-index: 1; padding-inline: 10px; background: var(--cream); border-radius: 22px}
+  #contact {--top: 90px}
+  #contact h2 {font-size: 11vw}
+  .email {font-size: min(4.85vw, 32px)}
+  .profiles {margin-top: 1.65em}
+  .contact-form fieldset {gap: 1.2em}
+}
+@media(max-width: 550px) {
+  .skill-list {display: block}
+  .skill-list div {padding: 12px 0}
+  .skill-list dt {font-size: 22px}
+  .skill-list dd {margin-top: 3px}
+  .tool-stage {margin-top: 46px}
+  .replay {top: -36px; font-size: 14px}
+  .direct-links, .profiles {margin-left: calc(-1 * (var(--turn) + var(--line)))}
+  .direct-links {column-gap: 15px; font-size: clamp(14px, 4vw, 16px); margin-top: .25em}
+  .profiles {display: grid; grid-template-columns: 1fr 1fr; margin-top: 1em}
+  .profiles a {justify-content: space-between}
+  #contact .submit-row button {width: 100%}
+  .submit-row {justify-content: center}
+}

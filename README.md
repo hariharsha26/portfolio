@@ -17,13 +17,15 @@ This portfolio turns a personal story into a scroll-led visual experience. A cri
 - Journey cards for education, teaching, SkillForge and hackathon experience
 - Achievements and Certifications gallery with certificate viewer
 - Public Credly badge index grouped by issuer
+- Skills with a replayable tool drop and a static reduced-motion layout
+- Coding profiles, phone, WhatsApp and email links, plus an optional Web3Forms contact form
 - Responsive mobile menu with keyboard and Escape support
 - Reduced-motion layouts for the main interactions
 - Compressed PromptShield project video with audio preserved
 
 ## Stack
 
-Next.js · React · TypeScript · GSAP · Lenis · Tailwind CSS · Lucide React
+Next.js · React · TypeScript · GSAP · Lenis · Matter.js · Tailwind CSS · Lucide React
 
 ## Run it locally
 
@@ -41,8 +43,13 @@ The intro can be skipped with a click, scroll or key press. Use a fresh tab to s
 ```bash
 npm run typecheck
 npm run build
-npm run start
 ```
+
+The build exports a static site under `out/` for GitHub Pages at `/portfolio/`.
+
+## Contact form
+
+Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to the **public form key** from [Web3Forms](https://app.web3forms.com/) in `.env.local` for development and in the GitHub Actions repository variables for Pages. Rebuild after changing it. Without a key, the footer offers direct contact links. A failed submission keeps the visitor’s draft intact.
 
 ## Content and media
 
@@ -57,6 +64,7 @@ Private source folders, planning notes, test recordings and local screenshots ar
 
 ## Links
 
+- [Live portfolio](https://hariharsha26.github.io/portfolio/)
 - [Portfolio repository](https://github.com/hariharsha26/portfolio)
 - [Older macOS-style portfolio](https://github.com/hariharsha26/macOS-style-portfolio)
 - [GitHub](https://github.com/hariharsha26)

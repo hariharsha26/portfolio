@@ -18,7 +18,7 @@ a,button{touch-action:manipulation}
 a,button,summary{cursor:pointer}
 dialog{cursor:auto}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  body{cursor:url('/cursor.svg') 15 15,auto}
+  body{cursor:var(--cursor) 15 15,auto}
 }
 a:focus-visible,button:focus-visible{outline:3px solid #ee3458;outline-offset:5px}
 .skip{position:fixed;top:-100px;left:10px;padding:12px;background:var(--ink);color:white;z-index:20}
@@ -106,17 +106,8 @@ h2{font:880 clamp(60px,7.1vw,145px)/.98 var(--display);letter-spacing:-.052em;wo
 .work-row strong{font:760 4vw var(--display);letter-spacing:-.055em}
 .work-row span{margin-left:auto;margin-right:6vw}
 .work-row svg{width:3.3vw;height:3.3vw;transition:transform .25s}
-.work-row:hover,.links a:hover,.email:hover{color:var(--red)}
+.work-row:hover{color:var(--red)}
 .work-row:hover svg{transform:translate(4px,-4px)}
-.skill-list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.skill-list p{border-top:1px solid #fdf4e657;padding-top:24px;font-size:clamp(16px,1.4vw,27px)}
-.skill-list b{display:block;font:720 1.45em var(--display);letter-spacing:-.04em;margin-bottom:10px}
-.email{font-size:clamp(19px,4vw,86px);letter-spacing:-.04em}
-.email svg{display:inline-block;width:1em;height:1em}
-.links{margin:38px 0 9vw}
-.end{border-top:1px solid #15151842;padding-top:26px}
-.end .signature{width:76px}
-#contact{padding-bottom:38px}
 .loader{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--cream);place-items:center;overflow:hidden;visibility:hidden}
 .loader:not([hidden]){display:grid}
 .loader .signature{width:clamp(140px,17vw,290px)}
@@ -170,7 +161,6 @@ h2{font:880 clamp(60px,7.1vw,145px)/.98 var(--display);letter-spacing:-.052em;wo
   .bio p{width:93%}
   .digits{top:66%;font-size:min(32vw,29svh)}
   #line{vector-effect:non-scaling-stroke;stroke-width:1.67vw}
-  .skill-list{grid-template-columns:1fr}
 }
 @media(min-width:961px) and (4/5 < aspect-ratio <= 11/10){
   .wordmark{height:19%;top:12%}
@@ -210,10 +200,6 @@ h2{font:880 clamp(60px,7.1vw,145px)/.98 var(--display);letter-spacing:-.052em;wo
   .work-row strong{font-size:6vw}
   .work-row span{font-size:12px;margin-right:3vw}
   .work-row svg{width:5vw;height:5vw}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;font-size:15px;margin:26px 0 34px}
-  .links a{display:flex;align-items:center;min-height:48px;border-top:1px solid #1f10132b}
-  .email{font-size:5.35vw}
-  .end .signature{width:60px}
   .bio h2,.index h2{font-size:12vw}
   .grade{margin-top:4svh}
   .index h2{margin-bottom:9vw}
